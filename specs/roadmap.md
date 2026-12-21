@@ -4,7 +4,7 @@ Each item is a user story: `As a <user>, I want <task>, so that <benefit>.`
 When a story gets a spec, append `(spec: specs/YYYY-MM-DD-name)`. Tick it when merged.
 
 ## Phase 1: Walking skeleton (v0.1)
-- [ ] As a user, I want to run `compress-scan book.pdf` and get `book.compressed.pdf` next to the original via the 300 dpi -> OCR -> MRC recode pipeline, so that a single scanned PDF is shrunk without losing its scanned look.
+- [ ] As a user, I want to run `compress-scan book.pdf` and get `book.compressed.pdf` next to the original via the 300 dpi -> OCR -> MRC recode pipeline, so that a single scanned PDF is shrunk without losing its scanned look. (spec: specs/2026-12-21-single-file-compression)
 - [ ] As a user, I want `compress-scan` to verify required programs (including `recode_pdf` in the venv) and requested Tesseract languages before starting, so that missing dependencies fail immediately with exit code 2 and actionable messages.
 - [ ] As a user, I want to choose the OCR language with `--lang` (default `spa+eng`), so that books in other languages get appropriate OCR.
 - [ ] As a user, I want temporary files to always be cleaned up (including on errors and Ctrl-C) and the original file left untouched, so that a failed run never leaves garbage or damages my PDF.
