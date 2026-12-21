@@ -1,0 +1,24 @@
+[project]
+name = "pdf-scan-compressor"
+version = "0.1.0"
+description = "Tool for compressing pdf scanned books"
+readme = "README.md"
+authors = [
+    { name = "Marco Salas", email = "marcolex30@gmail.com" }
+]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "archive-pdf-tools>=1.5.7",
+]
+
+[project.scripts]
+compress-scan = "pdf_scan_compressor.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
