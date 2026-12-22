@@ -2,6 +2,11 @@
 
 from dataclasses import dataclass
 from pathlib import Path
+import subprocess
+
+
+class PipelineError(RuntimeError):
+    """Raised when a compression pipeline step fails."""
 
 
 @dataclass
@@ -10,6 +15,26 @@ class Result:
     output: Path
     size_before: int
     size_after: int
+
+
+def run_command(args: list[str]) -> str:
+    """Run an external command without a shell, returning stdout or raising PipelineError."""
+    program = args[0]
+    try:
+        completed = subprocess.run(
+            args,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except FileNotFoundError as exc:
+        raise PipelineError(f"{program} not found") from exc
+
+    if completed.returncode != 0:
+        detail = completed.stderr.strip() or f"exit code {completed.returncode}"
+        raise PipelineError(f"{program} failed: {detail}")
+
+    return completed.stdout
 
 
 def output_path_for(source: Path) -> Path:
