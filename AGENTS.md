@@ -10,6 +10,7 @@
 - **Naming:** `snake_case` modules and functions, `PascalCase` classes/dataclasses, `UPPER_SNAKE_CASE` constants.
 - **Error handling:** Fail fast during preflight; run all external commands through one shared subprocess helper in `pipeline.py` that captures stderr and raises `PipelineError`; return exit codes `0` (success/skips), `1` (file failure), `2` (usage/missing dependency).
 - **Folder layout:** `src/pdf_scan_compressor/` (`cli.py`, `checks.py`, `pipeline.py`), `tests/` (`test_pipeline.py`, `test_checks.py`), `specs/` for SDD docs.
+- **Docstrings:** Docstrings on public functions: purpose, inputs, outputs, errors. Inline comments only for the why.
 
 ## Verification commands
 | Command | Run from | Status |
