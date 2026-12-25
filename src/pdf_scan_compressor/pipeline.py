@@ -37,6 +37,29 @@ def run_command(args: list[str]) -> str:
     return completed.stdout
 
 
+def format_bytes(num_bytes: int) -> str:
+    """Format a byte count as B, KB, or MB."""
+    if num_bytes < 1024:
+        return f"{num_bytes} B"
+    kb = num_bytes / 1024
+    if kb < 1024:
+        return f"{kb:.1f} KB"
+    mb = kb / 1024
+    return f"{mb:.1f} MB"
+
+
+def format_summary(result: Result) -> str:
+    """Format a one-line summary for a completed compression result."""
+    before = format_bytes(result.size_before)
+    after = format_bytes(result.size_after)
+    if result.size_after <= 0:
+        ratio_text = "n/a"
+    else:
+        ratio = result.size_before / result.size_after
+        ratio_text = f"{ratio:.1f}x smaller"
+    return f"{result.source.name}: {before} -> {after} ({ratio_text})"
+
+
 def output_path_for(source: Path) -> Path:
     """book.pdf -> book.compressed.pdf, next to the original."""
     return source.with_name(f"{source.stem}.compressed.pdf")

@@ -25,7 +25,7 @@ No database. Writes only temporary working files inside a `TemporaryDirectory` a
 ## Tasks
 1. Foundation helpers in `pipeline.py`
    - [x] 1.1 Add `PipelineError` and `run_command(args: list[str]) -> str` (uses `subprocess.run(..., capture_output=True, text=True, check=False)`, raises `PipelineError` with command name and stderr on non-zero exit). Tests: success returns stdout, non-zero exit raises `PipelineError` including stderr, missing executable raises `PipelineError` (covers R8, E6).
-   - [ ] 1.2 Add pure formatting helpers `format_bytes(num_bytes: int) -> str` and `format_summary(result: Result) -> str` (e.g., `book.pdf: 146.6 MB -> 11.0 MB (13.3x smaller)`). Tests: KB/MB formatting, ratio calculation, zero-byte guard (covers R6).
+   - [x] 1.2 Add pure formatting helpers `format_bytes(num_bytes: int) -> str` and `format_summary(result: Result) -> str` (e.g., `book.pdf: 146.6 MB -> 11.0 MB (13.3x smaller)`). Tests: KB/MB formatting, ratio calculation, zero-byte guard (covers R6).
 2. Pipeline steps in `pipeline.py`
    - [ ] 2.1 Add `render_pages(source: Path, pages_dir: Path) -> list[Path]` running `pdftoppm -r 300 -png <source> <pages_dir>/p` and returning `sorted(pages_dir.glob("*.png"))`. Tests: exact command args including paths with spaces, sorted PNG return order (covers R4, E4, E5).
    - [ ] 2.2 Add `run_ocr(images: list[Path], out_dir: Path, lang: str = "spa+eng") -> Path` writing `list.txt` with `pathlib` (one image path per line) and running `tesseract <list_txt> <out_dir>/ocr -l <lang> hocr`. Tests: `list.txt` preserves image order, exact `tesseract` args, returns `ocr.hocr` (covers R4, E5).
